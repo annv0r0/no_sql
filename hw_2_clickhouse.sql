@@ -108,20 +108,20 @@ SELECT * from trips
 LIMIT 10
 FORMAT PrettyCompact;
 
--- Посчитать общее количество записей в таблице (сколько всего поездок)
+-- -- Посчитать общее количество записей в таблице (сколько всего поездок)
 SELECT count(*) from trips;
--- Output: 1999657
+-- -- Output: 1999657
 
--- Найти, сколько поездок сопровождались «крупными» чаевыми (больше $20)
+-- -- Найти, сколько поездок сопровождались «крупными» чаевыми (больше $20)
 SELECT count(*) from trips
 WHERE tip_amount > 20;
--- Output: 1580
+-- -- Output: 1580
 
--- Определить среднюю продолжительность поездки в минутах
+-- -- Определить среднюю продолжительность поездки в минутах
 SELECT round(avg((dropoff_datetime - pickup_datetime) / 60), 2) from trips;
--- Output: 15.13 min
+-- -- Output: 15.13 min
 
--- Найти 5 самых популярных зон для начала поездки и вывести их названия вместе с количеством поездок
+-- -- Найти 5 самых популярных зон для начала поездки и вывести их названия вместе с количеством поездок
 SELECT
     pickup_ntaname,
     count() AS trip_count
@@ -130,9 +130,23 @@ GROUP BY pickup_ntaname
 ORDER BY trip_count DESC
 LIMIT 5;
 
--- Output:
--- Midtown-Midtown South   351722
--- Hudson Yards-Chelsea-Flatiron-Union Square      192086
--- West Village    140390
--- Turtle Bay-East Midtown 131659
--- Upper East Side-Carnegie Hill   122928
+-- -- Output:
+-- -- Midtown-Midtown South   351722
+-- -- Hudson Yards-Chelsea-Flatiron-Union Square      192086
+-- -- West Village    140390
+-- -- Turtle Bay-East Midtown 131659
+-- -- Upper East Side-Carnegie Hill   122928
+
+-- Найти топ-3 дня, в которые была наибольшая суммарная выручка
+SELECT
+    pickup_date,
+    sum(total_amount) AS revenue
+FROM trips
+GROUP BY pickup_date
+ORDER BY revenue DESC
+LIMIT 3;
+
+-- -- Output:
+-- 2015-08-06      649918.9691170454
+-- 2015-08-20      641317.0388199687
+-- 2015-08-13      637238.5589641333
